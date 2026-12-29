@@ -4,15 +4,11 @@ import { profile } from "@/data/profile";
 
 import { BrandIcon } from "./brand-icon";
 import { RichText } from "./rich-text";
-import { SubscribeForm } from "./subscribe-form";
 import { ThemeMenu } from "./theme-menu";
 
 export function Sidebar() {
   return (
-    <aside
-     
-      className="relative isolate animate-rise pt-8 lg:sticky lg:top-0 lg:self-start lg:py-14"
-    >
+    <aside className="relative isolate animate-rise pt-8 lg:sticky lg:top-0 lg:self-start lg:py-14">
       <div
         aria-hidden="true"
         className="pointer-events-none absolute -inset-x-5 top-0 -z-10 h-56 bg-dots lg:h-96"
@@ -41,7 +37,6 @@ export function Sidebar() {
           ))}
         </div>
       </div>
-      <SubscribeForm className="mt-4 max-lg:hidden" />
       <ul className="mt-4 flex flex-wrap items-center gap-x-5 lg:gap-x-4 xl:gap-x-6">
         {profile.socials.map((social) => (
           <li key={social.label}>

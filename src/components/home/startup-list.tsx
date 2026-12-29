@@ -2,7 +2,6 @@ import { ArrowUpRight } from "lucide-react";
 
 import { revenueSeries } from "@/data/revenue";
 import { startups, type Startup } from "@/data/startups";
-import { assetUrl } from "@/lib/assets";
 import { formatDollars } from "@/lib/revenue";
 
 import { SectionHeading } from "./section-heading";
@@ -11,19 +10,18 @@ import { Sparkline } from "./sparkline";
 function StartupCard({ startup, mrr }: { startup: Startup; mrr: number }) {
   const values = revenueSeries.find((item) => item.slug === startup.slug)?.values;
   return (
-    <article
-     
-      className="relative flex h-full flex-col rounded-2xl bg-card p-5 shadow-surface transition-shadow duration-150 has-[a:hover]:shadow-surface-hover has-focus-visible:ring-3 has-focus-visible:ring-ring/50"
-    >
+    <article className="relative flex h-full flex-col rounded-2xl bg-card p-5 shadow-surface transition-shadow duration-150 has-[a:hover]:shadow-surface-hover has-focus-visible:ring-3 has-focus-visible:ring-ring/50">
       <div className="flex items-center gap-3">
-        <img
-          src={assetUrl(`startups/${startup.slug}`)}
-          alt=""
-          width={28}
-          height={28}
-          loading="lazy"
-          className="size-7 shrink-0 rounded-md object-contain"
-        />
+        {startup.icon && (
+          <img
+            src={startup.icon}
+            alt=""
+            width={28}
+            height={28}
+            loading="lazy"
+            className="size-7 shrink-0 rounded-md object-contain"
+          />
+        )}
         <h3 className="min-w-0 flex-1 font-semibold tracking-tight">
           <a
             href={startup.href}
@@ -60,14 +58,18 @@ function StartupCard({ startup, mrr }: { startup: Startup; mrr: number }) {
 function StartupRow({ startup }: { startup: Startup }) {
   return (
     <article className="relative -mx-3 flex items-start gap-3 rounded-xl p-3 transition-colors duration-150 hover:bg-muted/60">
-      <img
-        src={assetUrl(`startups/${startup.slug}`)}
-        alt=""
-        width={24}
-        height={24}
-        loading="lazy"
-        className="mt-0.5 size-6 shrink-0 rounded-md object-contain"
-      />
+      {startup.icon ? (
+        <img
+          src={startup.icon}
+          alt=""
+          width={24}
+          height={24}
+          loading="lazy"
+          className="mt-0.5 size-6 shrink-0 rounded-md object-contain"
+        />
+      ) : (
+        <span aria-hidden="true" className="mt-0.5 size-6 shrink-0 rounded-md bg-muted" />
+      )}
       <div className="min-w-0">
         <h3 className="flex items-center gap-2 font-medium tracking-tight">
           {startup.href ? (
@@ -99,8 +101,8 @@ function StartupRow({ startup }: { startup: Startup }) {
 
 export function StartupList() {
   return (
-    <div className="mt-12">
-      <SectionHeading title="My startups">
+    <div>
+      <SectionHeading title="Projects">
         <span className="text-sm text-muted-foreground tabular-nums">{startups.length}</span>
       </SectionHeading>
       <ul className="grid gap-4 sm:grid-cols-2">
@@ -113,7 +115,7 @@ export function StartupList() {
             ),
         )}
       </ul>
-      <ul className="mt-12 grid gap-x-8 sm:grid-cols-2 xl:grid-cols-3">
+      <ul className="grid gap-x-8 sm:grid-cols-2 xl:grid-cols-3">
         {startups
           .filter((startup) => startup.mrr === undefined)
           .map((startup) => (

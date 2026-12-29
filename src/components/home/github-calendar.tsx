@@ -1,7 +1,7 @@
 import { useState, type PointerEvent } from "react";
 
-import { calendarStart, contributionLevels, contributionTotal } from "@/data/contributions";
 import { profile } from "@/data/profile";
+import type { Contributions } from "@/lib/github.functions";
 import { cn } from "@/lib/utils";
 
 import { BrandIcon } from "./brand-icon";
@@ -16,35 +16,35 @@ const levelColors = [
 ];
 const levelNames = ["No", "Light", "Steady", "High", "Very high"];
 
-const dayMs = 86_400_000;
-const start = Date.parse(`${calendarStart}T00:00:00Z`);
-const days = Array.from(contributionLevels, (level, index) => ({
-  level: Number(level),
-  date: new Date(start + index * dayMs),
-}));
-const weekCount = Math.ceil(days.length / 7);
-const mobileFrom = Math.ceil(weekCount / 2);
-
-const monthLabels = days.flatMap(({ date }, index) =>
-  date.getUTCDate() === 1
-    ? [
-        {
-          week: Math.floor(index / 7),
-          label: date.toLocaleDateString("en-US", { month: "short", timeZone: "UTC" }),
-        },
-      ]
-    : [],
-);
-
-/** Two halves side by side; phones show only the recent one. */
-const halves = [
-  { from: 0, to: mobileFrom, className: "max-sm:hidden" },
-  { from: mobileFrom, to: weekCount, className: "" },
-];
-
 type Tip = { text: string; x: number; y: number; right: boolean };
 
-export function GithubCalendar() {
+export function GithubCalendar({ contributions }: { contributions: Contributions }) {
+  const dayMs = 86_400_000;
+  const start = Date.parse(`${contributions.start}T00:00:00Z`);
+  const days = Array.from(contributions.levels, (level, index) => ({
+    level: Number(level),
+    date: new Date(start + index * dayMs),
+  }));
+  const weekCount = Math.ceil(days.length / 7);
+  const mobileFrom = Math.ceil(weekCount / 2);
+
+  const monthLabels = days.flatMap(({ date }, index) =>
+    date.getUTCDate() === 1
+      ? [
+          {
+            week: Math.floor(index / 7),
+            label: date.toLocaleDateString("en-US", { month: "short", timeZone: "UTC" }),
+          },
+        ]
+      : [],
+  );
+
+  /** Two halves side by side; phones show only the recent one. */
+  const halves = [
+    { from: 0, to: mobileFrom, className: "max-sm:hidden" },
+    { from: mobileFrom, to: weekCount, className: "" },
+  ];
+
   const [tip, setTip] = useState<Tip | null>(null);
 
   const track = (event: PointerEvent<HTMLDivElement>) => {
@@ -78,7 +78,7 @@ export function GithubCalendar() {
       <div className="rounded-2xl bg-card p-5 shadow-surface sm:p-6">
         <p className="text-sm text-muted-foreground">
           <span className="font-medium text-foreground tabular-nums">
-            {contributionTotal.toLocaleString("en-US")}
+            {contributions.total.toLocaleString("en-US")}
           </span>{" "}
           contributions in the last year
         </p>
