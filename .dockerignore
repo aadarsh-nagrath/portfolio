@@ -1,4 +1,7 @@
 node_modules
 .git
 .env
-.next/cache
+.output
+dist
+.nitro
+.tanstack
